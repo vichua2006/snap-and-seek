@@ -1,36 +1,55 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Snap and Seek
 
-## Getting Started
+<img width="1620" height="1080" alt="MockupViews_1x_PNG_20260215_515" src="https://github.com/user-attachments/assets/11a08cad-4db7-429e-987d-0f272e103f6b" />
 
-First, run the development server:
+## About Snap and Seek
+
+**Hide. Seek. Snap. Find them all.**
+
+*play free at [snap-and-seek-game.vercel.app](https://snap-and-seek-game.vercel.app/)*
+
+Snap and Seek is a whimsical real-world mobile game that combines the thrill of hide and seek with the excitement of scavenger hunts and geocaching. Designed for outdoor play, it encourages players to explore their surroundings (like the amazing Stanford campus) while engaging in a fun, competitive experience with lots of running around and touching grass!
+
+### Game concept
+
+Players split into teams and are tasked with choosing a hidden location. The goal is to find all the other teams' hidden spots using landmark photos relative to the location and proximity clues.
+
+### Core mechanics / abilities
+
+- **Radar:** Narrow down locations with questions like "Are you within 100 meters of me?"
+- **Hot or Cold:** By comparing two of your positions, you can see if you're colder or hotter to the location.
+- **Landmark:** Unlock different photos taken at the hidden location to reveal more context—like the tallest visible tower or the nearest tree.
+
+### See it in action
+
+[![Snap and Seek hype short](https://img.youtube.com/vi/aRB67gLhyjE/maxresdefault.jpg)](https://youtu.be/aRB67gLhyjE)
+
+*Click to watch the hype short — or check the [full game walkthrough](https://youtu.be/F_hVs6-mK4M) on the website.*
+
+## Quick start
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Setup
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. **Supabase** – Create a project, add the `games` table (see repo docs), then copy **Project URL** and **service_role** key into `.env.local`.
+2. **Google Maps** – Enable Maps JavaScript API + Geocoding API, create an API key, add to `.env.local`.
 
-## Learn More
+Copy from `.env.example` and fill in:
 
-To learn more about Next.js, take a look at the following resources:
+- `NEXT_PUBLIC_SUPABASE_URL`
+- `SUPABASE_SERVICE_ROLE_KEY`
+- `NEXT_PUBLIC_GOOGLE_MAPS_API_KEY`
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Restart the dev server after editing env.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Scripts
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `npm run dev` – dev server  
+- `npm run build` – production build  
+- `npm run start` – run production build  
